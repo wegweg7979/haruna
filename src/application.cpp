@@ -22,6 +22,8 @@
 #include <QThread>
 #include <QThreadPool>
 #include <QUrlQuery>
+#include <QVariantList>
+#include <QVariantMap>
 #include <commandlineoptions.h>
 
 #include "kconfig_version.h"
@@ -43,6 +45,7 @@
 #include "playbacksettings.h"
 #include "playlistsettings.h"
 #include "subtitlessettings.h"
+#include "theme.h"
 #include "videosettings.h"
 #include "worker.h"
 #include "youtube.h"
@@ -285,9 +288,26 @@ void Application::setGuiStyle(const QString &style)
     QApplication::setStyle(style);
 }
 
-QAbstractItemModel *Application::colorSchemesModel()
+QVariantList Application::colorSchemes()
 {
-    return m_schemes->model();
+    // "Omarchy" is the default entry: it stands for the live desktop theme
+    // that the other huru apps follow, handled by Theme rather than by
+    // KColorSchemeManager.
+    QVariantList schemes;
+    schemes.append(QVariantMap{{u"display"_s, i18nc("@item:inlistbox color scheme", "Omarchy")},
+                               {u"decoration"_s, QString()}});
+    QAbstractItemModel *model = m_schemes->model();
+    if (model) {
+        const int rows = model->rowCount();
+        for (int row = 0; row < rows; ++row) {
+            const QModelIndex index = model->index(row, 0);
+            schemes.append(QVariantMap{
+                {u"display"_s, model->data(index, Qt::DisplayRole).toString()},
+                {u"decoration"_s, model->data(index, Qt::DecorationRole)},
+            });
+        }
+    }
+    return schemes;
 }
 
 QQmlApplicationEngine *Application::qmlEngine() const
@@ -300,8 +320,22 @@ void Application::setQmlEngine(QQmlApplicationEngine *_qmlEngine)
     m_qmlEngine = _qmlEngine;
 }
 
+void Application::setTheme(Theme *theme)
+{
+    m_theme = theme;
+}
+
 void Application::activateColorScheme(const QString &name)
 {
+    if (name.isEmpty() || name == u"Omarchy"_s) {
+        if (m_theme) {
+            m_theme->setPaletteEnabled(true);
+        }
+        return;
+    }
+    if (m_theme) {
+        m_theme->setPaletteEnabled(false);
+    }
     m_schemes->activateScheme(m_schemes->indexForScheme(name));
 }
 

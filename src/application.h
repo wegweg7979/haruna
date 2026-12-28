@@ -22,6 +22,7 @@ class QQuickWindow;
 class KActionCollection;
 class KConfigDialog;
 class KColorSchemeManager;
+class Theme;
 
 class ApplicationEventFilter : public QObject
 {
@@ -47,7 +48,7 @@ public:
     static Application *instance();
     static Application *create(QQmlEngine *, QJSEngine *);
 
-    Q_PROPERTY(QAbstractItemModel *colorSchemesModel READ colorSchemesModel CONSTANT)
+    Q_INVOKABLE QVariantList colorSchemes();
     Q_PROPERTY(QQmlPropertyMap *actions MEMBER m_actions CONSTANT)
     Q_PROPERTY(bool actionsEnabled READ actionsEnabled WRITE setActionsEnabled NOTIFY actionsEnabledChanged)
     bool actionsEnabled();
@@ -77,6 +78,7 @@ public:
 
     QQmlApplicationEngine *qmlEngine() const;
     void setQmlEngine(QQmlApplicationEngine *_qmlEngine);
+    void setTheme(Theme *theme);
 
 Q_SIGNALS:
     void qmlApplicationMouseLeave();
@@ -96,10 +98,10 @@ private:
 
     void setupWorkerThread();
     void setupAboutData();
-    QAbstractItemModel *colorSchemesModel();
     KAboutData m_aboutData;
     QList<QUrl> m_urls;
     KColorSchemeManager *m_schemes{nullptr};
+    Theme *m_theme{nullptr};
     QString m_systemDefaultStyle;
     QQmlApplicationEngine *m_qmlEngine{nullptr};
     std::unique_ptr<ApplicationEventFilter> m_appEventFilter;

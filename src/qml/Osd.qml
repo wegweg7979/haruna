@@ -7,7 +7,6 @@
 import QtQuick
 import QtQuick.Controls
 
-import org.kde.kirigami as Kirigami
 import org.kde.haruna.settings
 
 Item {
@@ -22,15 +21,19 @@ Item {
 
         property int textWidth: Math.ceil(textMetrics.advanceWidth) + padding * 2
 
-        x: Kirigami.Units.largeSpacing
-        y: Kirigami.Units.largeSpacing
+        x: 14
+        y: 14
         width: textWidth > root.maxWidth ? root.maxWidth : undefined
         visible: false
         background: Rectangle {
-            color: Qt.alpha(Kirigami.Theme.backgroundColor, 0.8)
-            radius: Kirigami.Units.cornerRadius
+            color: theme.darkBackground
+            radius: 4
+            border.width: 1
+            border.color: theme.lighterBackground
         }
-        padding: Kirigami.Units.largeSpacing
+        padding: 10
+        color: theme.brightForeground
+        font.family: theme.fontFamily
         font.pointSize: parseInt(OsdSettings.osdFontSize)
         maximumLineCount: 5
         wrapMode: Text.WrapAnywhere
@@ -65,7 +68,7 @@ Item {
 
         const osdFontSize = parseInt(OsdSettings.osdFontSize)
         if (osdFontSize === 0) {
-            return;
+            return
         }
 
         timer.restart()

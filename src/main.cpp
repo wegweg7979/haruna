@@ -12,6 +12,7 @@
 #include <QQmlEngine>
 #include <QQuickStyle>
 #include <QQuickWindow>
+#include <QTimer>
 
 #include <KLocalizedQmlContext>
 #include <KLocalizedString>
@@ -19,7 +20,9 @@
 #include <KDSingleApplication>
 
 #include "application.h"
+#include "commandlineoptions.h"
 #include "generalsettings.h"
+#include "theme.h"
 #include "thumbnailimageprovider.h"
 
 #ifdef QT_DEBUG
@@ -54,11 +57,18 @@ int main(int argc, char *argv[])
 
     bool handledByQPT = INITIAL_STYLE != QQuickStyle::name();
     if (qEnvironmentVariableIsEmpty("QT_QUICK_CONTROLS_STYLE") && !handledByQPT) {
-        QQuickStyle::setStyle(u"org.kde.desktop"_s);
-        QQuickStyle::setFallbackStyle(u"Fusion"_s);
+        // The huru apps draw flat dark chrome in the Omarchy palette; Fusion is
+        // the style that actually follows the QPalette we hand it.
+        QQuickStyle::setStyle(u"Fusion"_s);
     }
 
+    auto *theme = new Theme({}, &qApplication);
+
     auto *application = Application::instance();
+    application->setTheme(theme);
+    // KColorSchemeManager (built with Application) installs the KDE palette on
+    // construction, so push the Omarchy palette again before any QML exists.
+    theme->apply();
 
     KDSingleApplication kdsApp;
     if (kdsApp.isPrimaryInstance()) {
@@ -94,10 +104,33 @@ int main(int argc, char *argv[])
 
     KLocalization::setupLocalizedContext(&engine);
 
+    engine.rootContext()->setContextProperty(u"theme"_s, theme);
+
     engine.addImageProvider(u"thumbnail"_s, new ThumbnailImageProvider());
     engine.loadFromModule("org.kde.haruna", "Main");
 
     application->setQmlEngine(&engine);
+
+    // Same --shot helper as the sibling huru apps: render the window offscreen
+    // (or on any display) to an image and exit, for screenshots and tests.
+    const QString shotPath = CommandLineOptions::instance().shotPath();
+    if (!shotPath.isEmpty()) {
+        QTimer::singleShot(1500, &qApplication, [&engine, shotPath]() {
+            auto *window = engine.rootObjects().isEmpty()
+                ? nullptr
+                : qobject_cast<QQuickWindow *>(engine.rootObjects().constFirst());
+            if (!window) {
+                QCoreApplication::exit(1);
+                return;
+            }
+            const QImage image = window->grabWindow();
+            if (!image.save(shotPath)) {
+                QCoreApplication::exit(1);
+                return;
+            }
+            QCoreApplication::quit();
+        });
+    }
 
 #ifdef QT_DEBUG
     qDebug() << timer.elapsed() << "ms elapsed";

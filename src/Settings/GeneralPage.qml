@@ -389,23 +389,23 @@ SettingsBasePage {
             id: colorThemeSwitcher
 
             textRole: "display"
-            model: HarunaApp.colorSchemesModel
+            model: HarunaApp.colorSchemes()
             delegate: ItemDelegate {
                 id: delegate
 
-                required property var model
+                required property var modelData
 
                 Kirigami.Theme.colorSet: Kirigami.Theme.View
                 width: parent.width
-                highlighted: delegate.model.display === GeneralSettings.colorScheme
+                highlighted: delegate.modelData.display === (GeneralSettings.colorScheme === "" ? "Omarchy" : GeneralSettings.colorScheme)
                 contentItem: RowLayout {
                     Kirigami.Icon {
-                        source: delegate.model.decoration
+                        source: delegate.modelData.decoration
                         Layout.preferredHeight: Kirigami.Units.iconSizes.small
                         Layout.preferredWidth: Kirigami.Units.iconSizes.small
                     }
                     Label {
-                        text: delegate.model.display
+                        text: delegate.modelData.display
                         color: delegate.highlighted ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
                         Layout.fillWidth: true
                     }
@@ -413,14 +413,14 @@ SettingsBasePage {
             }
 
             onActivated: function(index) {
-                GeneralSettings.colorScheme = colorThemeSwitcher.textAt(index)
+                GeneralSettings.colorScheme = colorThemeSwitcher.model[index].display
                 GeneralSettings.save()
             }
 
             Component.onCompleted: {
-                currentIndex = find(GeneralSettings.colorScheme)
+                currentIndex = find(GeneralSettings.colorScheme === "" ? "Omarchy" : GeneralSettings.colorScheme)
                 if (currentIndex === -1) {
-                    currentIndex = find("Default")
+                    currentIndex = find("Omarchy")
                 }
             }
         }

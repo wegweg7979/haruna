@@ -1,0 +1,24 @@
+#!/bin/sh
+# Build Haruna in the Fedora container: this host has the Qt/KF6 runtime but
+# not the -devel files the build needs. Same role as the sibling huru apps'
+# bin/gui-build.
+set -eu
+root=$(cd "$(dirname "$0")/.." && pwd)
+image="${HARUNA_BUILD_IMAGE:-localhost/haruna-builder}"
+
+if [ -z "${HARUNA_IN_CONTAINER:-}" ] \
+   && [ ! -e /usr/lib64/cmake/Qt6/Qt6Config.cmake ] \
+   && command -v podman >/dev/null 2>&1; then
+    if ! podman image exists "$image"; then
+        echo "bin/gui-build: building $image from Containerfile"
+        podman build -t "$image" -f "$root/Containerfile" "$root"
+    fi
+    exec podman run --rm --security-opt label=disable --userns=keep-id \
+        -e HARUNA_IN_CONTAINER=1 -e HOME="$HOME" \
+        -v "$root:$root" -w "$root" \
+        "$image" sh "$root/bin/gui-build"
+fi
+
+cmake -S "$root" -B "$root/build" -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build "$root/build" -j"$(nproc)"
+echo "built $root/build/bin/haruna"

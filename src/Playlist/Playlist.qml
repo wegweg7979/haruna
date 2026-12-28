@@ -75,7 +75,18 @@ ResizeablePage {
         visible: PlaylistSettings.showToolbar
 
         topPadding: 1
-        padding: Kirigami.Units.smallSpacing
+        padding: 6
+
+        background: Rectangle {
+            color: theme.darkerBackground
+
+            Rectangle {
+                anchors.bottom: parent.bottom
+                width: parent.width
+                height: 1
+                color: theme.lighterBackground
+            }
+        }
 
         ColumnLayout {
             anchors.fill: parent

@@ -70,6 +70,19 @@ Loader {
         height: 600
         minimumWidth: 750
         minimumHeight: 400
+        color: theme.paletteEnabled ? theme.background : Kirigami.Theme.backgroundColor
+        palette.window: theme.paletteEnabled ? theme.background : Kirigami.Theme.backgroundColor
+        palette.windowText: theme.paletteEnabled ? theme.foreground : Kirigami.Theme.textColor
+        palette.base: theme.paletteEnabled ? theme.darkBackground : Kirigami.Theme.backgroundColor
+        palette.alternateBase: theme.paletteEnabled ? theme.background : Kirigami.Theme.alternateBackgroundColor
+        palette.text: theme.paletteEnabled ? theme.foreground : Kirigami.Theme.textColor
+        palette.button: theme.paletteEnabled ? theme.lighterBackground : Kirigami.Theme.backgroundColor
+        palette.buttonText: theme.paletteEnabled ? theme.brightForeground : Kirigami.Theme.textColor
+        palette.toolTipBase: theme.paletteEnabled ? theme.darkBackground : Kirigami.Theme.backgroundColor
+        palette.toolTipText: theme.paletteEnabled ? theme.brightForeground : Kirigami.Theme.textColor
+        palette.highlight: theme.paletteEnabled ? theme.accent : Kirigami.Theme.highlightColor
+        palette.highlightedText: theme.paletteEnabled ? theme.darkBackground : Kirigami.Theme.highlightedTextColor
+        palette.placeholderText: theme.paletteEnabled ? theme.muted : Kirigami.Theme.disabledTextColor
         title: KI18n.i18nc("@title:window", "Settings")
         transientParent: null
         pageStack.initialPage: Kirigami.ScrollablePage {
@@ -78,7 +91,6 @@ Loader {
             leftPadding: 0
             rightPadding: 0
             topPadding: 0
-            Kirigami.Theme.colorSet: Kirigami.Theme.View
 
             ListView {
                 id: settingsPagesList

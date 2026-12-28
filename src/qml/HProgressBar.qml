@@ -81,50 +81,60 @@ RowLayout {
 
         handle: Item { visible: false }
 
-        background: Rectangle {
+        background: Item {
             id: progressBarBG
-            color: Kirigami.Theme.alternateBackgroundColor
             scale: slider.mirrored ? -1 : 1
 
             Rectangle {
-                id: loopIndicator
-                property double startPosition: -1
-                property double endPosition: -1
-                width: endPosition === -1 ? 1 : (endPosition / root.m_mpv.duration * progressBarBG.width) - x
-                height: parent.height
-                color: Qt.hsla(0, 0, 0, 0.4)
-                visible: startPosition !== -1
-                x: startPosition / root.m_mpv.duration * progressBarBG.width
-                z: 110
-            }
+                id: progressTrack
+                anchors.verticalCenter: parent.verticalCenter
+                width: parent.width
+                height: 6
+                radius: Math.min(3, theme.radius)
+                color: theme.lighterBackground
+                clip: true
 
-            Repeater {
-                model: root.m_mpv.seekableRangesModel
-                delegate: Rectangle {
-                    required property double start
-                    required property double end
-
-                    objectName: "seekableRangeDelegate"
-
-                    x: start / root.m_mpv.duration * progressBarBG.width
-                    y: (progressBarBG.height - height) / 2
-                    z: 200
-                    width: end / root.m_mpv.duration * progressBarBG.width - x
-                    height: 2
-                    color: Qt.darker(Kirigami.Theme.highlightColor, 1.5)
+                Rectangle {
+                    id: loopIndicator
+                    property double startPosition: -1
+                    property double endPosition: -1
+                    width: endPosition === -1 ? 1 : (endPosition / root.m_mpv.duration * progressBarBG.width) - x
+                    height: parent.height
+                    color: Qt.rgba(0, 0, 0, 0.25)
+                    visible: startPosition !== -1
+                    x: startPosition / root.m_mpv.duration * progressBarBG.width
+                    z: 110
                 }
-            }
 
-            Rectangle {
-                width: slider.position * parent.width
-                height: parent.height
-                color: Kirigami.Theme.highlightColor
+                Repeater {
+                    model: root.m_mpv.seekableRangesModel
+                    delegate: Rectangle {
+                        required property double start
+                        required property double end
+
+                        objectName: "seekableRangeDelegate"
+
+                        x: start / root.m_mpv.duration * progressBarBG.width
+                        y: (progressTrack.height - height) / 2
+                        z: 200
+                        width: end / root.m_mpv.duration * progressBarBG.width - x
+                        height: 2
+                        color: theme.green
+                    }
+                }
+
+                Rectangle {
+                    width: slider.position * parent.width
+                    height: parent.height
+                    color: theme.accent
+                    radius: Math.min(3, theme.radius)
+                }
             }
 
             Rectangle {
                 id: progressBarToolTip
 
-                property int margin: Kirigami.Units.smallSpacing
+                property int margin: 6
 
                 x: {
                     if (slider.pressed) {
@@ -135,16 +145,16 @@ RowLayout {
 
                     return slider.mouseX - (progressBarToolTip.width * 0.5)
                 }
-                y: -height - Kirigami.Units.largeSpacing
+                y: -height - 10
                 z: 10
                 width: layout.width + (margin * 2)
                 height: layout.height + (margin * 2)
                 visible: progressBarMouseArea.containsMouse && root.m_mpv.duration > 0
 
-                color: Kirigami.Theme.backgroundColor
-                radius: Kirigami.Units.cornerRadius
+                color: theme.darkBackground
+                radius: 4
                 border.width: 1
-                border.color: Qt.darker(Kirigami.Theme.backgroundColor, 1.2)
+                border.color: theme.lighterBackground
 
                 ColumnLayout {
                     id: layout
@@ -183,6 +193,9 @@ RowLayout {
                         id: timePositionLabel
 
                         elide: Text.ElideRight
+                        color: theme.brightForeground
+                        font.family: theme.fontFamily
+                        font.pixelSize: 11
                         Kirigami.Theme.colorSet: Kirigami.Theme.Tooltip
                         Layout.alignment: Qt.AlignCenter
                         Layout.maximumWidth: GeneralSettings.previewThumbnailWidth
@@ -274,10 +287,10 @@ RowLayout {
                 x: slider.mirrored
                    ? progressBarBG.width - (startTime / root.m_mpv.duration * progressBarBG.width)
                    : startTime / root.m_mpv.duration * progressBarBG.width
-                y: 0
-                height: slider.height
+                y: 5
+                height: slider.height - 10
                 width: 2
-                color: Kirigami.Theme.textColor
+                color: theme.brightForeground
             }
         }
 

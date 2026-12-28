@@ -20,6 +20,14 @@ Popup {
     property alias warningText: warningMessage.text
 
     modal: true
+    padding: 10
+
+    background: Rectangle {
+        color: theme.darkBackground
+        radius: 4
+        border.width: 1
+        border.color: theme.lighterBackground
+    }
 
     onOpened: {
         textField.forceActiveFocus(Qt.MouseFocusReason)

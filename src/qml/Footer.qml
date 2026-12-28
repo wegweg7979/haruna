@@ -35,6 +35,7 @@ Item {
     implicitHeight: root.isFloating
                     ? footer.height + Kirigami.Units.largeSpacing * (root.isSmallSize ? 1 : 2)
                     : footer.height
+    property int footerHeight: root.isSmallSize ? 48 : 54
 
     ToolBar {
         id: footer
@@ -45,12 +46,23 @@ Item {
                : root.width
 
         state: root.footerState
-        padding: Kirigami.Units.smallSpacing
+        padding: 0
+        implicitHeight: root.footerHeight
         position: ToolBar.Footer
         hoverEnabled: true
         background: Rectangle {
-            color: Qt.alpha(Kirigami.Theme.backgroundColor, root.isFloating ? 0.8 : 1.0)
-            radius: root.isFloating ? Kirigami.Units.cornerRadius : 0
+            color: root.isFloating ? Qt.rgba(0.04, 0.06, 0.05, 0.94) : theme.darkerBackground
+            radius: root.isFloating ? Math.min(4, theme.radius) : 0
+            border.width: root.isFloating ? 1 : 0
+            border.color: theme.lighterBackground
+
+            Rectangle {
+                visible: !root.isFloating
+                anchors.top: parent.top
+                width: parent.width
+                height: 1
+                color: theme.lighterBackground
+            }
         }
 
         Connections {
@@ -96,7 +108,7 @@ Item {
         Component {
             id: togglePlaylistButton
 
-            ToolButton {
+            HuruToolButton {
                 action: HarunaApp.actions.togglePlaylistAction
                 icon.width: root.buttonSize
                 icon.height: root.buttonSize
@@ -105,13 +117,17 @@ Item {
         }
 
         ColumnLayout {
-            spacing: 0
             anchors.fill: parent
+            anchors.leftMargin: 10
+            anchors.rightMargin: 10
+            anchors.topMargin: 5
+            anchors.bottomMargin: 4
+            spacing: 2
 
             RowLayout {
                 id: footerRow
 
-                spacing: root.isSmallSize ? 1 : Kirigami.Units.smallSpacing
+                spacing: root.isSmallSize ? 2 : 6
 
                 HamburgerMenu {
                     id: hamburgerMenu
@@ -132,7 +148,7 @@ Item {
                     asynchronous: false
                 }
 
-                ToolButton {
+                HuruToolButton {
                     id: playPauseButton
 
                     display: AbstractButton.IconOnly
@@ -154,7 +170,7 @@ Item {
                     }
                 }
 
-                ToolButton {
+                HuruToolButton {
                     id: playPreviousFile
 
                     icon.name: footer.LayoutMirroring.enabled ? "media-skip-forward" : "media-skip-backward"
@@ -174,7 +190,7 @@ Item {
                     }
                 }
 
-                ToolButton {
+                HuruToolButton {
                     id: playNextFile
 
                     icon.name: footer.LayoutMirroring.enabled ? "media-skip-backward" : "media-skip-forward"
@@ -194,7 +210,7 @@ Item {
                     }
                 }
 
-                ToolButton {
+                HuruToolButton {
                     id: chaptersMenuButton
 
                     icon.name: "overflow-menu"
@@ -219,10 +235,10 @@ Item {
                     m_mpv: root.m_mpv
 
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 20
+                    Layout.preferredHeight: 16
                 }
 
-                ToolButton {
+                HuruToolButton {
                     id: mute
 
                     action: HarunaApp.actions.muteAction
@@ -265,6 +281,8 @@ Item {
 
                     text: root.m_mpv.mediaTitle
                     font.pointSize: 9
+                    font.family: theme.fontFamily
+                    color: theme.foreground
                     toolTipText: root.m_mpv.mediaTitle
                     elide: Text.ElideRight
 
@@ -276,6 +294,8 @@ Item {
 
                     text: "%1 / %2".arg(root.m_mpv.formattedPosition).arg(root.m_mpv.formattedDuration)
                     font.pointSize: 9
+                    font.family: theme.fontFamily
+                    color: theme.muted
                     toolTipText: KI18n.i18nc("@info:tooltip", "Remaining: %1", root.m_mpv.formattedRemaining)
                     alwaysShowToolTip: true
                     horizontalAlignment: Qt.AlignHCenter

@@ -16,6 +16,7 @@ target_sources(haruna
     application.h application.cpp
     lockmanager.h lockmanager.cpp
     main.cpp
+    theme.h theme.cpp
     models/actionsmodel.h models/actionsmodel.cpp
     models/chaptersmodel.h models/chaptersmodel.cpp
     models/customcommandsmodel.h models/customcommandsmodel.cpp
@@ -96,6 +97,7 @@ qt_add_qml_module(haruna
         qml/Haruna/Components/AudioTracksMenu.qml
         qml/Haruna/Components/ColorPickerButton.qml
         qml/Haruna/Components/HamburgerMenu.qml
+        qml/Haruna/Components/HuruToolButton.qml
         qml/Haruna/Components/ImageAdjustmentSlider.qml
         qml/Haruna/Components/InputPopup.qml
         qml/Haruna/Components/LabelWithTooltip.qml

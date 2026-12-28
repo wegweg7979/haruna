@@ -36,6 +36,12 @@ Loader {
         QQC2.MenuBar {
             hoverEnabled: true
             Kirigami.Theme.colorSet: Kirigami.Theme.Header
+            implicitHeight: 26
+            padding: 2
+            font.family: theme.fontFamily
+            background: Rectangle {
+                color: theme.darkerBackground
+            }
 
             FileMenu {}
             ViewMenu {}

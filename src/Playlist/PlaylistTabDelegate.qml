@@ -36,6 +36,23 @@ TabButton {
 
     implicitWidth: Math.min(maximumTabWidth, contentItem.implicitWidth)
 
+    font.family: theme.fontFamily
+    font.pixelSize: 11
+    palette.buttonText: root.isActive ? theme.accent : theme.muted
+
+    background: Rectangle {
+        color: root.isActive ? theme.darkBackground : "transparent"
+        radius: 3
+
+        Rectangle {
+            visible: root.isActive
+            anchors.bottom: parent.bottom
+            width: parent.width
+            height: 1
+            color: theme.accent
+        }
+    }
+
     Drag.active: dragHandler.active
     Drag.hotSpot.x: calculateHotSpot()
 

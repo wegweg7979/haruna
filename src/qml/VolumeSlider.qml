@@ -6,9 +6,7 @@
 
 import QtQuick
 import QtQuick.Controls
-import Qt5Compat.GraphicalEffects
 
-import org.kde.kirigami as Kirigami
 import org.kde.haruna
 import org.kde.haruna.settings
 
@@ -23,21 +21,29 @@ Slider {
     to: root.m_mpv.volumeMax
     value: root.m_mpv.volume
     implicitWidth: 100
-    implicitHeight: 25
+    implicitHeight: 28
     wheelEnabled: true
     stepSize: AudioSettings.volumeStep
     leftPadding: 0
     rightPadding: 0
 
     handle: Item { visible: false }
-    background: Rectangle {
-        color: Kirigami.Theme.alternateBackgroundColor
+    background: Item {
         scale: root.mirrored ? -1 : 1
 
         Rectangle {
-            width: root.position * parent.width
-            height: parent.height
-            color: Kirigami.Theme.highlightColor
+            anchors.verticalCenter: parent.verticalCenter
+            width: parent.width
+            height: 6
+            radius: Math.min(3, theme.radius)
+            color: theme.lighterBackground
+
+            Rectangle {
+                width: root.position * parent.width
+                height: parent.height
+                radius: Math.min(3, theme.radius)
+                color: theme.accent
+            }
         }
     }
 
@@ -57,8 +63,16 @@ Slider {
         id: volumeLabel
         text: Math.round(root.value)
         anchors.centerIn: root
-        color: "#fff"
-        layer.enabled: true
-        layer.effect: DropShadow { verticalOffset: 1; color: "#111"; radius: 5; spread: 0.3; samples: 17 }
+        color: theme.brightForeground
+        font.family: theme.fontFamily
+        padding: 2
+        leftPadding: 5
+        rightPadding: 5
+        background: Rectangle {
+            color: theme.darkBackground
+            radius: 3
+            border.width: 1
+            border.color: theme.accent
+        }
     }
 }

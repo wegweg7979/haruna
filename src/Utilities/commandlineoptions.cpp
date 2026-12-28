@@ -40,7 +40,13 @@ CommandLineOptions::CommandLineOptions(QObject *parent)
                                                  QString());
     m_parser->addOption(ytdlFormatSelectionOption);
 
+    QCommandLineOption shotOption(u"shot"_s,
+                                  i18nc("@info:shell", "Render the window to FILE and exit"),
+                                  u"file"_s);
+    m_parser->addOption(shotOption);
+
     m_parser->process(*QApplication::instance());
+    m_shotPath = m_parser->value(shotOption);
     const auto args = m_parser->positionalArguments();
     for (const auto &arg : args) {
         m_startupUrls.append(QUrl::fromUserInput(arg, QDir::currentPath()));

@@ -31,10 +31,12 @@ public:
     void setStartupUrls(const QList<QUrl> &newStartupUrls);
 
     std::shared_ptr<QCommandLineParser> parser() const;
+    QString shotPath() const { return m_shotPath; }
 
 private:
     explicit CommandLineOptions(QObject *parent = nullptr);
     QList<QUrl> m_startupUrls;
+    QString m_shotPath;
     std::shared_ptr<QCommandLineParser> m_parser;
 };
 

@@ -20,6 +20,19 @@ QQC2.Label {
         visible: hh.hovered && (root.alwaysShowToolTip || root.truncated)
         text: root.toolTipText ? root.toolTipText : root.text
         font.pointSize: root.toolTipFontSize ? root.toolTipFontSize : root.font.pointSize
+        font.family: theme.fontFamily
+        delay: 500
+        background: Rectangle {
+            color: theme.darkBackground
+            radius: 4
+            border.width: 1
+            border.color: theme.lighterBackground
+        }
+        contentItem: QQC2.Label {
+            text: toolTip.text
+            font: toolTip.font
+            color: theme.brightForeground
+        }
     }
 
     HoverHandler {

@@ -22,9 +22,23 @@ ToolBar {
     required property MenuBarLoader m_menuBarLoader
 
     property bool isSmallSize: width < 600
-    property int buttonSize: isSmallSize ? Kirigami.Units.iconSizes.small : Kirigami.Units.iconSizes.smallMedium
+    property int buttonSize: isSmallSize ? 16 : 18
 
+    implicitHeight: 44
+    padding: 0
     position: ToolBar.Header
+
+    background: Rectangle {
+        color: theme.darkBackground
+
+        Rectangle {
+            anchors.bottom: parent.bottom
+            width: parent.width
+            height: 1
+            color: theme.lighterBackground
+        }
+    }
+
     state: {
         const mainWindow = Window.window as Main
         if (!mainWindow.isFullScreen() && GeneralSettings.showHeader) {
@@ -42,7 +56,38 @@ ToolBar {
     RowLayout {
         id: headerRow
 
-        width: parent.width
+        anchors.fill: parent
+        anchors.leftMargin: 10
+        anchors.rightMargin: 10
+        spacing: 8
+
+        // ---------------- wordmark ----------------
+        Text {
+            text: "HARUNA"
+            font.family: theme.pixelFontFamily
+            font.pixelSize: 22
+            font.bold: true
+            color: theme.accent
+            Layout.alignment: Qt.AlignVCenter
+        }
+
+        Text {
+            text: root.m_mpv.mediaTitle !== "" ? root.m_mpv.mediaTitle : KI18n.i18nc("@info", "media player")
+            font.family: theme.fontFamily
+            font.pixelSize: 11
+            color: theme.muted
+            elide: Text.ElideRight
+            Layout.maximumWidth: 260
+            Layout.alignment: Qt.AlignVCenter
+        }
+
+        Rectangle {
+            Layout.preferredWidth: 1
+            Layout.preferredHeight: 22
+            Layout.leftMargin: 4
+            Layout.rightMargin: 2
+            color: theme.lighterBackground
+        }
 
         HamburgerMenu {
             m_mpv: root.m_mpv
@@ -55,32 +100,32 @@ ToolBar {
             icon.height: root.buttonSize
         }
 
-        ToolButton {
+        HuruToolButton {
             action: HarunaApp.actions.openFileAction
-            focusPolicy: Qt.NoFocus
             icon.width: root.buttonSize
             icon.height: root.buttonSize
         }
 
-        ToolButton {
+        HuruToolButton {
             action: HarunaApp.actions.openUrlAction
-            focusPolicy: Qt.NoFocus
             icon.width: root.buttonSize
             icon.height: root.buttonSize
         }
 
-        ToolSeparator {}
+        Rectangle {
+            Layout.preferredWidth: 1
+            Layout.preferredHeight: 22
+            color: theme.lighterBackground
+        }
 
-        ToolButton {
+        HuruToolButton {
             id: subtitleMenuButton
 
             text: KI18n.i18nc("@action:intoolbar", "Subtitles")
             icon.name: "add-subtitle"
             icon.width: root.buttonSize
             icon.height: root.buttonSize
-            focusPolicy: Qt.NoFocus
             enabled: root.m_mpv.subtitleTracksModel.rowCount > 1
-            opacity: enabled ? 1.0 : 0.6
             display: root.isSmallSize ? AbstractButton.IconOnly : AbstractButton.TextBesideIcon
 
             onReleased: {
@@ -93,18 +138,16 @@ ToolBar {
                 m_mpv: root.m_mpv
                 isPrimarySubtitleMenu: true
 
-                y: parent.height
+                y: parent.height + 6
             }
         }
 
-        ToolButton {
+        HuruToolButton {
             text: KI18n.i18nc("@action:intoolbar", "Audio")
             icon.name: "audio-volume-high"
             icon.width: root.buttonSize
             icon.height: root.buttonSize
-            focusPolicy: Qt.NoFocus
             enabled: root.m_mpv.audioTracksModel.rowCount > 0
-            opacity: enabled ? 1.0 : 0.6
             display: root.isSmallSize ? AbstractButton.IconOnly : AbstractButton.TextBesideIcon
 
             onReleased: {
@@ -116,7 +159,7 @@ ToolBar {
 
                 m_mpv: root.m_mpv
 
-                y: parent.height
+                y: parent.height + 6
                 model: root.m_mpv.audioTracksModel
             }
         }
@@ -125,9 +168,8 @@ ToolBar {
             Layout.fillWidth: true
         }
 
-        ToolButton {
+        HuruToolButton {
             action: HarunaApp.actions.configureAction
-            focusPolicy: Qt.NoFocus
             icon.width: root.buttonSize
             icon.height: root.buttonSize
             display: root.isSmallSize ? AbstractButton.IconOnly : AbstractButton.TextBesideIcon

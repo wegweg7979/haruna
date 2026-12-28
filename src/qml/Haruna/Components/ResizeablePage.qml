@@ -36,7 +36,7 @@ Page {
 
     Rectangle {
         anchors.fill: parent
-        color: Kirigami.Theme.backgroundColor
+        color: theme.darkBackground
 
         // Playlist and Transcript override this Item
         Item {
@@ -51,7 +51,7 @@ Page {
             y: -root.implicitHeaderHeight
             width: 1
             height: root.height
-            color: Kirigami.Theme.backgroundColor
+            color: theme.lighterBackground
 
             ResizeHandler {
                 id: resizeHandlerTall
@@ -76,11 +76,11 @@ Page {
                 anchors.verticalCenter: parent.verticalCenter
                 width: 5
                 height: 50
-                color: (resizeHandlerTall.hovered || resizeHandlerCentral.hovered) ? Kirigami.Theme.highlightColor : Kirigami.Theme.alternateBackgroundColor
-                radius: Kirigami.Units.cornerRadius
+                color: (resizeHandlerTall.hovered || resizeHandlerCentral.hovered) ? theme.accent : theme.lighterBackground
+                radius: 2
                 border {
                     width: 1
-                    color: Kirigami.Theme.backgroundColor
+                    color: theme.darkBackground
                 }
 
                 ResizeHandler {

@@ -14,7 +14,7 @@ import org.kde.kirigami as Kirigami
 
 import org.kde.haruna
 
-ToolButton {
+HuruToolButton {
     id: root
 
     required property MpvVideo m_mpv
