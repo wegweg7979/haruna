@@ -14,8 +14,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 Haruna is an open source media player built with Qt/QML and libmpv.
 
-![Haruna main window](./data/screenshots/haruna-dark.png)
-For more screnshots go to [Haruna's website](https://haruna.kde.org)
+
 
 ![Haruna in the huru house style](./docs/screenshot.png)
 
